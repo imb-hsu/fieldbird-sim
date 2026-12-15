@@ -4,7 +4,7 @@
 [![Version 0.2.3](https://img.shields.io/badge/version-0.2.3-blue)](https://github.com/s7rk/fieldbird-sim/releases/tag/v0.2.3)
 [![Python 3.10–3.14](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/s7rk/fieldbird-sim/blob/main/LICENSE)
-
+ 
 `fieldbird-sim` is a configurable field-bird population simulator for synthetic or
 CSV-defined agricultural landscapes. The current model includes Skylark
 (`Feldlerche`) and Grey Partridge (`Rebhuhn`), configurable management scenarios,
