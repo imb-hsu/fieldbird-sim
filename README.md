@@ -21,6 +21,10 @@ New users should follow the [hands-on guide](https://github.com/s7rk/fieldbird-s
 installation on macOS, Linux, and Windows; the first simulation; the generated
 files; a reproducible parameter experiment; and common errors.
 
+The [model description](docs/MODEL_DESCRIPTION.md) follows the birds through
+one day and the winter transition. It explains how field choice, nest losses
+and recruitment affect the annual population counts.
+
 ## Quick start
 
 Python 3.10 through 3.14 is supported.
@@ -54,6 +58,11 @@ Edit these files with a text editor or spreadsheet application, then run the sam
 command again. Existing starter files are never overwritten unless `--force` is
 passed to `fieldbird-sim init`. The generated `README.md` stays with the project and
 summarizes the next steps and most important result files.
+
+To check the unchanged starter run, open each species' `analysis/kpi_yearly.csv`
+under `outputs/my_simulation/Baseline/`. In year 2, `adults_arrival` should be
+**95 for Skylark and 256 for Grey Partridge**. See the [full reference table](docs/HANDS_ON_GUIDE.md#check-the-starter-results)
+for both years and the interpretation of these values.
 
 ## Run a repository preset
 
