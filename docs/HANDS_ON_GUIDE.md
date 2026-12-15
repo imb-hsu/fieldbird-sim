@@ -160,6 +160,37 @@ Use `birdsim_daily_full.csv` for daily and field-level analysis. `run_meta.json`
 records the simulator, Python, platform, and dependency versions, while the `data`
 directory snapshots the realized landscape, rotation, management, and hedges.
 
+### Check the starter results
+
+Before changing any inputs, compare the two yearly tables with these
+[regression test](../tests/test_end_to_end_regression.py) values for version
+0.2.3. They apply to the unmodified project created by `fieldbird-sim init`
+with 20 synthetic fields, two years, all five seeds set to 2025, weather off
+and only the baseline enabled. Other presets can give different results.
+
+Open `outputs/my_simulation/Baseline/<species>/analysis/kpi_yearly.csv`
+for each species.
+
+| Species directory | Year | `adults_arrival` | `fledglings_total` | `lambda_prev` |
+|---|---:|---:|---:|---:|
+| `Feldlerche` | 1 | 100 | 37 | — |
+| `Feldlerche` | 2 | 95 | 60 | 0.95 |
+| `Rebhuhn` | 1 | 100 | 222 | — |
+| `Rebhuhn` | 2 | 256 | 323 | 2.56 |
+
+The dash marks an undefined first-year ratio. For Skylark, 37 young fledged
+during year 1. By the next arrival, the adult count had fallen from 100 to
+95, so `lambda_prev` is 95 / 100 = 0.95. Fledgling production counts young
+at fledging. The next arrival count includes surviving adults and recruits
+after the [winter transition](MODEL_DESCRIPTION.md#from-departure-to-the-next-arrival).
+The 60 young produced in year 2 fledged **after** that year's arrival count.
+
+These values check the software against a fixed example. They do not measure
+the accuracy of a real population forecast. If the counts differ, check the
+version in `run_meta.json`, the selected run directory, the seeds and the
+species CSV files. You can repeat the example in a new starter directory
+without overwriting your experiment.
+
 ## 6. Run a controlled experiment
 
 Do not change several parameter groups at once. First preserve the baseline by
@@ -199,10 +230,18 @@ scenarios:
     enabled: false
 ```
 
+With 20 fields, `shares: [0.10]` selects the two fields with the lowest
+existing flower-strip shares. The setting `fractions: [0.50]` sets the share
+on each selected field to 50%. The selection is based on field count, so
+the total area affected depends on the sizes of those two fields. See
+[management and weather](MODEL_DESCRIPTION.md#management-and-weather)
+for how this affects food, cover and nest starts.
+
 Run the same command again. The program writes the baseline and scenario outputs
 below `outputs/flower_strip_experiment/`. Compare the species KPI tables while
-keeping all values under `seeds` unchanged. This isolates the management change
-from random variation.
+keeping all values under `seeds` unchanged. This makes the comparison
+repeatable. To assess variation across runs, repeat the comparison with
+several simulation seeds, using the same seed within each pair.
 
 ## 7. Parameters you can change
 
